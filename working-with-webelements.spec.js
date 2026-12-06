@@ -122,10 +122,11 @@ test("Handling sliders",async({page})=>{
     await page.getByText("Horizontal Slider").first().click();
     const temp_slider = page.locator("#temp-slider");
     await temp_slider.scrollIntoViewIfNeeded();
-    const bbox = temp_slider.boundingBox();
+    const bbox = await temp_slider.boundingBox();
     const x = bbox.x + bbox.width/2;
     const y = bbox.y + bbox.height/2;
     await page.mouse.move(x,y);
     await page.mouse.down();
-    
+    await page.mouse.move(x-100,y+0);
+    await page.mouse.up();
 })
