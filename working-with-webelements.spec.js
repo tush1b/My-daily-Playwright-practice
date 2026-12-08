@@ -139,3 +139,28 @@ test("handling iFrames",async({page})=>{
     await page.locator("#header-home").click();
     
 })
+
+test("Handling JS alerts",async({page})=>{
+    await page.goto("http://localhost:3000/");
+    await page.getByText("JS Alert").first().click();
+    const alertbtn = page.locator("#trigger-alert-btn");
+    await alertbtn.click();
+    await page.getByText("JS Confirm").first().click();
+    const confirmbtn = page.locator("#trigger-confirm-btn");
+    
+
+    page.once('dialog',async dialog =>{
+        console.log(dialog.message());
+        await dialog.accept();
+    })
+   await confirmbtn.click();
+
+   await page.getByText("JS Prompt").first().click();
+    const prompt_btn = page.locator("#trigger-prompt-btn");
+
+    page.once('dialog',async dialog =>{
+        console.log(dialog.message());
+        await dialog.accept("RCV Academy");
+    })
+    await prompt_btn.click();
+})
