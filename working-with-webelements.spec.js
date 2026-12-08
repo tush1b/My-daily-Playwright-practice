@@ -130,3 +130,12 @@ test("Handling sliders",async({page})=>{
     await page.mouse.move(x-100,y+0);
     await page.mouse.up();
 })
+
+test("handling iFrames",async({page})=>{
+    await page.goto("http://localhost:3000/");
+    await page.getByText("IFrame").first().click();
+    const first_iFrame = page.frameLocator("#internal-iframe");
+    await first_iFrame.locator("#iframe-name-input").fill("RCV Academy");
+    await page.locator("#header-home").click();
+    
+})
