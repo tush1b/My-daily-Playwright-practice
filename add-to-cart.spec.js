@@ -3,8 +3,8 @@ import {test,expect} from "@playwright/test"
 test("Product search and add to cart",async({page})=>{
     // Login with valid credentials, Login is successful
     await page.goto("http://localhost:3000/store/login");
-    await page.locator("#login-email").fill("tusharmahli007@gmail.com");
-    await page.locator("#login-password").fill("Raneso123@");
+    await page.locator("#login-email").fill("tusharmahli@gmail.com");
+    await page.locator("#login-password").fill("Ran");
     await page.locator("#login-submit-btn").click();
 
     // Enter Product name "Laptops" in search bar - Search bar accepts input
