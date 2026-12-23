@@ -24,4 +24,14 @@ test("Product search and add to cart",async({page})=>{
 
     // Click on Add to Cart button - Product should get added to cart
     await page.locator("#detail-add-cart-btn").click();
+    await page.waitForTimeout(1000);
+    expect(await page.locator("#cart-badge")).toHaveText("4");
+    await page.waitForTimeout(1000);
+
+    // Logout from the portal - User should get logged out
+       await page.locator("#store-nav-profile-btn").click();
+       await page.waitForTimeout(1000);
+       await page.getByTestId("dd-logout").click();
+       await page.waitForTimeout(1000);
+
 })
